@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ArrangeExtrasModal } from './components/ArrangeExtrasModal';
 import { BottomBar } from './components/BottomBar';
 import { CategoryReader } from './components/CategoryReader';
 import { FrontStage } from './components/FrontStage';
@@ -12,9 +13,13 @@ import { TopBar } from './components/TopBar';
 import { VideoModal } from './components/VideoModal';
 import { CATEGORY_ORDER, content } from './data/content';
 import { GALLERY_PHOTOS } from './data/gallery';
-import type { LibraryItem, LibraryItemKind } from './data/library';
+import { LIBRARY_ITEMS, type LibraryItem, type LibraryItemKind } from './data/library';
 import { UPCOMING_PROGRAMMES } from './data/programmes';
 import type { ActiveView, CategoryId, Language, ModalState, NavItem, SimWidth } from './types';
+
+const DEFAULT_PDF_IDS = LIBRARY_ITEMS.filter((item) => item.kind === 'pdf').map((item) => item.id);
+const DEFAULT_VIDEO_IDS = LIBRARY_ITEMS.filter((item) => item.kind === 'video').map((item) => item.id);
+const LIBRARY_ITEM_BY_ID = new Map(LIBRARY_ITEMS.map((item) => [item.id, item]));
 
 function hasPreviewInUrl(): boolean {
   if (typeof window === 'undefined') return false;
@@ -57,6 +62,9 @@ export default function App() {
   const [drawerControlsVisible, setDrawerControlsVisible] = useState<boolean>(hasPreviewInUrl);
   const [programmesToggled, setProgrammesToggled] = useState<boolean>(false);
   const [toolbarOpen, setToolbarOpen] = useState<boolean>(false);
+  const [arrangeModalOpen, setArrangeModalOpen] = useState<boolean>(false);
+  const [pdfOrderIds, setPdfOrderIds] = useState<string[]>(DEFAULT_PDF_IDS);
+  const [videoOrderIds, setVideoOrderIds] = useState<string[]>(DEFAULT_VIDEO_IDS);
   const [simWidth, setSimWidth] = useState<SimWidth>('full');
   const [simZoom, setSimZoom] = useState<number>(1);
 
@@ -73,6 +81,34 @@ export default function App() {
   const activeCategory = activeCategoryId ? dict.categories[activeCategoryId] : null;
   const backdropOpen = drawerOpen || modal !== null || openExtrasKind !== null;
   const programmesVisible = UPCOMING_PROGRAMMES.length > 0 || programmesToggled;
+
+  const orderedPdfs = useMemo(
+    () =>
+      pdfOrderIds
+        .map((id) => LIBRARY_ITEM_BY_ID.get(id))
+        .filter((item): item is LibraryItem => item !== undefined),
+    [pdfOrderIds]
+  );
+
+  const orderedVideos = useMemo(
+    () =>
+      videoOrderIds
+        .map((id) => LIBRARY_ITEM_BY_ID.get(id))
+        .filter((item): item is LibraryItem => item !== undefined),
+    [videoOrderIds]
+  );
+
+  const orderedLibraryItems = useMemo(
+    () => [...orderedPdfs, ...orderedVideos],
+    [orderedPdfs, orderedVideos]
+  );
+
+  const hasOrderChanges = useMemo(
+    () =>
+      pdfOrderIds.some((id, idx) => id !== DEFAULT_PDF_IDS[idx]) ||
+      videoOrderIds.some((id, idx) => id !== DEFAULT_VIDEO_IDS[idx]),
+    [pdfOrderIds, videoOrderIds]
+  );
 
   const currentCategoryIndex = activeCategoryId
     ? CATEGORY_ORDER.indexOf(activeCategoryId)
@@ -171,6 +207,33 @@ export default function App() {
     setDrawerControlsVisible((prev) => !prev);
   }, []);
 
+  const moveExtrasItem = useCallback(
+    (kind: LibraryItemKind, fromIndex: number, toIndex: number) => {
+      const setter = kind === 'pdf' ? setPdfOrderIds : setVideoOrderIds;
+      setter((prev) => {
+        if (
+          fromIndex === toIndex ||
+          fromIndex < 0 ||
+          toIndex < 0 ||
+          fromIndex >= prev.length ||
+          toIndex >= prev.length
+        ) {
+          return prev;
+        }
+        const next = [...prev];
+        const [moved] = next.splice(fromIndex, 1);
+        next.splice(toIndex, 0, moved);
+        return next;
+      });
+    },
+    []
+  );
+
+  const resetExtrasOrder = useCallback(() => {
+    setPdfOrderIds(DEFAULT_PDF_IDS);
+    setVideoOrderIds(DEFAULT_VIDEO_IDS);
+  }, []);
+
   // Document-level pointerdown listener for front-page center logo (3 taps within 1.5s toggles drawer control buttons)
   useEffect(() => {
     const onPointerDown = (e: PointerEvent) => {
@@ -211,6 +274,9 @@ export default function App() {
     if (!drawerControlsVisible) {
       setToolbarOpen(false);
       setProgrammesToggled(false);
+      setArrangeModalOpen(false);
+      setPdfOrderIds(DEFAULT_PDF_IDS);
+      setVideoOrderIds(DEFAULT_VIDEO_IDS);
       clearPreviewFromUrl();
     }
   }, [drawerControlsVisible]);
@@ -303,6 +369,7 @@ export default function App() {
     setDrawerOpen(false);
     setModal(null);
     setOpenExtrasKind(null);
+    setArrangeModalOpen(false);
     setActiveVideo(null);
     setActivePdf(null);
     setLightboxIndex(null);
@@ -311,6 +378,7 @@ export default function App() {
   const openDrawer = useCallback(() => {
     setModal(null);
     setOpenExtrasKind(null);
+    setArrangeModalOpen(false);
     setActiveVideo(null);
     setActivePdf(null);
     setLightboxIndex(null);
@@ -320,6 +388,7 @@ export default function App() {
   const openModalState = useCallback((nextModal: Exclude<ModalState, null>) => {
     setDrawerOpen(false);
     setOpenExtrasKind(null);
+    setArrangeModalOpen(false);
     setActiveVideo(null);
     setActivePdf(null);
     setLightboxIndex(null);
@@ -329,6 +398,7 @@ export default function App() {
   const toggleExtras = useCallback((kind: LibraryItemKind) => {
     setDrawerOpen(false);
     setModal(null);
+    setArrangeModalOpen(false);
     setActiveVideo(null);
     setActivePdf(null);
     setLightboxIndex(null);
@@ -336,10 +406,27 @@ export default function App() {
     setOpenExtrasKind((prev) => (prev === kind ? null : kind));
   }, []);
 
+  const openArrangeExtras = useCallback(() => {
+    setDrawerOpen(false);
+    setModal(null);
+    setOpenExtrasKind(null);
+    setActiveVideo(null);
+    setActivePdf(null);
+    setLightboxIndex(null);
+    setArrangeModalOpen(true);
+  }, []);
+
+  const previewArrangedExtras = useCallback((kind: LibraryItemKind) => {
+    setArrangeModalOpen(false);
+    lastExtrasKindRef.current = kind;
+    setOpenExtrasKind(kind);
+  }, []);
+
   const openVideo = useCallback((item: LibraryItem) => {
     setDrawerOpen(false);
     setModal(null);
     setOpenExtrasKind(null);
+    setArrangeModalOpen(false);
     setActivePdf(null);
     setLightboxIndex(null);
     lastExtrasKindRef.current = 'video';
@@ -350,6 +437,7 @@ export default function App() {
     setDrawerOpen(false);
     setModal(null);
     setOpenExtrasKind(null);
+    setArrangeModalOpen(false);
     setActiveVideo(null);
     setLightboxIndex(null);
     lastExtrasKindRef.current = 'pdf';
@@ -487,12 +575,14 @@ export default function App() {
           showPreviewControls={drawerControlsVisible}
           toggleProgrammesLabel={dict.toggleProgrammes}
           toggleToolbarLabel={dict.toggleToolbar}
+          arrangeExtrasLabel={dict.arrangeExtras}
           onClose={closeOverlays}
           onSelectNavItem={handleSelectNavItem}
           onOpenContact={() => openModalState({ type: 'contact' })}
           onTogglePreviewControls={togglePreviewControls}
           onToggleProgrammes={toggleProgrammesSlot}
           onToggleToolbar={toggleToolbar}
+          onOpenArrangeExtras={openArrangeExtras}
         />
 
         <InfoModal
@@ -505,12 +595,25 @@ export default function App() {
         <LibraryPopover
           openKind={openExtrasKind}
           currentLang={currentLang}
+          items={orderedLibraryItems}
           pdfsTitle={dict.extrasPdfsTitle}
           videosTitle={dict.extrasVideosTitle}
           comingSoonLabel={dict.libraryComingSoon}
           onClose={closeOverlays}
           onOpenVideo={openVideo}
           onOpenPdf={openPdf}
+        />
+
+        <ArrangeExtrasModal
+          open={arrangeModalOpen}
+          currentLang={currentLang}
+          pdfs={orderedPdfs}
+          videos={orderedVideos}
+          hasChanges={hasOrderChanges}
+          onMoveItem={moveExtrasItem}
+          onResetOrder={resetExtrasOrder}
+          onPreviewKind={previewArrangedExtras}
+          onClose={() => setArrangeModalOpen(false)}
         />
 
         <VideoModal

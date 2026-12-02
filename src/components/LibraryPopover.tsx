@@ -4,6 +4,7 @@ import type { Language } from '../types';
 interface LibraryPopoverProps {
   openKind: LibraryItemKind | null;
   currentLang: Language;
+  items?: LibraryItem[];
   pdfsTitle: string;
   videosTitle: string;
   comingSoonLabel: string;
@@ -84,6 +85,7 @@ function VideoPlayEmblem() {
 export function LibraryPopover({
   openKind,
   currentLang,
+  items = LIBRARY_ITEMS,
   pdfsTitle,
   videosTitle,
   comingSoonLabel,
@@ -95,7 +97,7 @@ export function LibraryPopover({
   const activeKind: LibraryItemKind = openKind ?? 'pdf';
   const isVideoView = activeKind === 'video';
   const title = isVideoView ? videosTitle : pdfsTitle;
-  const visibleItems = LIBRARY_ITEMS.filter(
+  const visibleItems = items.filter(
     (item) =>
       item.kind === activeKind &&
       (!item.languages || item.languages.includes(currentLang))

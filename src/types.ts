@@ -82,6 +82,7 @@ export interface LocaleContent {
   drawerContact: string;
   toggleProgrammes: string;
   toggleToolbar: string;
+  arrangeExtras: string;
   contactHeading: string;
   contactText: string;
   copyLabel: string;

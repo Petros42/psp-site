@@ -9,12 +9,14 @@ interface NavDrawerProps {
   showPreviewControls: boolean;
   toggleProgrammesLabel: string;
   toggleToolbarLabel: string;
+  arrangeExtrasLabel: string;
   onClose: () => void;
   onSelectNavItem: (item: NavItem) => void;
   onOpenContact: () => void;
   onTogglePreviewControls: () => void;
   onToggleProgrammes: () => void;
   onToggleToolbar: () => void;
+  onOpenArrangeExtras: () => void;
 }
 
 export function NavDrawer({
@@ -25,12 +27,14 @@ export function NavDrawer({
   showPreviewControls,
   toggleProgrammesLabel,
   toggleToolbarLabel,
+  arrangeExtrasLabel,
   onClose,
   onSelectNavItem,
   onOpenContact,
   onTogglePreviewControls,
   onToggleProgrammes,
   onToggleToolbar,
+  onOpenArrangeExtras,
 }: NavDrawerProps) {
   const tapTimestampsRef = useRef<number[]>([]);
 
@@ -141,6 +145,14 @@ export function NavDrawer({
               onClick={onToggleToolbar}
             >
               {toggleToolbarLabel}
+            </button>
+            <button
+              type="button"
+              className="drawer-sub-btn"
+              id="arrangeExtrasBtn"
+              onClick={onOpenArrangeExtras}
+            >
+              {arrangeExtrasLabel}
             </button>
           </>
         )}
