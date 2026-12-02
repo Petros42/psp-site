@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { PDFDocumentLoadingTask, PDFDocumentProxy } from 'pdfjs-dist';
 import type { LibraryItem } from '../data/library';
 import type { Language } from '../types';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 interface PdfModalProps {
   pdf: LibraryItem | null;
@@ -125,7 +126,7 @@ export function PdfModal({
   const [containerWidth, setContainerWidth] = useState<number>(760);
 
   const trimmedUrl = pdf?.url.trim() ?? '';
-  const validUrl = trimmedUrl && isSafePdfUrl(trimmedUrl) ? trimmedUrl : '';
+  const validUrl = trimmedUrl && isSafePdfUrl(trimmedUrl) ? resolveAssetUrl(trimmedUrl) : '';
 
   useEffect(() => {
     if (!pdf) return;

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { LibraryItem } from '../data/library';
 import type { Language } from '../types';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 interface VideoModalProps {
   video: LibraryItem | null;
@@ -67,7 +68,8 @@ export function VideoModal({
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const rawUrl = video?.url.trim() ?? '';
   const embedUrl = rawUrl ? getYouTubeEmbedUrl(rawUrl) : null;
-  const localSrc = !embedUrl && rawUrl && isSafeLocalOrHttpsVideo(rawUrl) ? rawUrl : null;
+  const localSrc =
+    !embedUrl && rawUrl && isSafeLocalOrHttpsVideo(rawUrl) ? resolveAssetUrl(rawUrl) : null;
 
   useEffect(() => {
     if (!video) return;

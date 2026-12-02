@@ -1,5 +1,6 @@
 import { GALLERY_PHOTOS, GALLERY_SLOT_COUNT } from '../data/gallery';
 import type { CategoryId, GalleryContent } from '../types';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 interface MomentsGalleryProps {
   active: boolean;
@@ -63,7 +64,7 @@ export function MomentsGallery({
                   onClick={() => onOpenLightbox(index)}
                 >
                   <img
-                    src={photo.src}
+                    src={resolveAssetUrl(photo.src)}
                     alt={photo.alt ?? ''}
                     loading="lazy"
                   />

@@ -1,5 +1,6 @@
 import { LIBRARY_ITEMS, type LibraryItem, type LibraryItemKind } from '../data/library';
 import type { Language } from '../types';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 interface LibraryPopoverProps {
   openKind: LibraryItemKind | null;
@@ -131,7 +132,12 @@ export function LibraryPopover({
             const hasUrl = item.url.trim().length > 0;
             const itemTitle = item.title[currentLang];
             const itemSubtitle = item.subtitle[currentLang];
-            const thumbSrc = item.thumbnail?.trim() || (hasUrl ? getYouTubeThumbnailUrl(item.url.trim()) : null);
+            const thumbSrc = item.thumbnail?.trim()
+              ? resolveAssetUrl(item.thumbnail)
+              : hasUrl
+                ? getYouTubeThumbnailUrl(item.url.trim())
+                : null;
+            const resolvedVideoUrl = hasUrl ? resolveAssetUrl(item.url) : '';
 
             const cardBody = (
               <>
@@ -144,9 +150,9 @@ export function LibraryPopover({
                       style={item.thumbnailPosition ? { objectPosition: item.thumbnailPosition } : undefined}
                       loading="lazy"
                     />
-                  ) : isOpen && hasUrl ? (
+                  ) : isOpen && resolvedVideoUrl ? (
                     <video
-                      src={`${item.url.trim()}#t=2`}
+                      src={`${resolvedVideoUrl}#t=2`}
                       muted
                       playsInline
                       preload="metadata"

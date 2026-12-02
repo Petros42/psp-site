@@ -16,6 +16,7 @@ import { GALLERY_PHOTOS } from './data/gallery';
 import { LIBRARY_ITEMS, type LibraryItem, type LibraryItemKind } from './data/library';
 import { UPCOMING_PROGRAMMES } from './data/programmes';
 import type { ActiveView, CategoryId, Language, ModalState, NavItem, SimWidth } from './types';
+import { resolveAssetUrl } from './utils/assetUrl';
 
 const DEFAULT_PDF_IDS = LIBRARY_ITEMS.filter((item) => item.kind === 'pdf').map((item) => item.id);
 const DEFAULT_VIDEO_IDS = LIBRARY_ITEMS.filter((item) => item.kind === 'video').map((item) => item.id);
@@ -669,7 +670,7 @@ export default function App() {
             )}
 
             <img
-              src={activeLightboxPhoto.src}
+              src={resolveAssetUrl(activeLightboxPhoto.src)}
               alt={activeLightboxPhoto.alt ?? ''}
               className="lightbox-image"
               onClick={(e) => e.stopPropagation()}
