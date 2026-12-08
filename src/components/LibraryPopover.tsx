@@ -128,7 +128,7 @@ export function LibraryPopover({
 
       {isVideoView ? (
         <ul className="library-video-grid">
-          {visibleItems.map((item) => {
+          {visibleItems.map((item, index) => {
             const hasUrl = item.url.trim().length > 0;
             const itemTitle = item.title[currentLang];
             const itemSubtitle = item.subtitle[currentLang];
@@ -172,6 +172,16 @@ export function LibraryPopover({
                   <span className="library-item-title">{itemTitle}</span>
                   <span className="library-item-subtitle">{itemSubtitle}</span>
                 </div>
+
+                {item.duration && (
+                  <span className="library-video-duration tabular-nums">
+                    {item.duration}
+                  </span>
+                )}
+
+                <span className="library-video-index tabular-nums" aria-hidden="true">
+                  {index + 1}
+                </span>
               </>
             );
 
