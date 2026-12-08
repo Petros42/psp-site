@@ -56,9 +56,11 @@ export function InfoModal({ modal, dict, currentLang, onClose }: InfoModalProps)
     }
   }
 
+  const isProgrammesModal = modal?.type === 'programmes';
+
   return (
     <div
-      className={`modal-card${modal ? ' open' : ''}`}
+      className={`modal-card${isProgrammesModal ? ' modal-card--programmes' : ''}${modal ? ' open' : ''}`}
       id="infoModal"
       role="dialog"
       aria-modal="true"
@@ -101,20 +103,61 @@ export function InfoModal({ modal, dict, currentLang, onClose }: InfoModalProps)
 
         {modal?.type === 'programmes' &&
           (UPCOMING_PROGRAMMES.length > 0 ? (
-            <ul className="programme-list">
-              {UPCOMING_PROGRAMMES.map((item) => (
-                <li className="programme-item" key={item.id}>
-                  <div className="programme-date">{item.date[currentLang]}</div>
-                  <div className="programme-title">{item.title[currentLang]}</div>
-                  {item.location && (
-                    <div className="programme-meta">{item.location[currentLang]}</div>
+            <div className="event-cards-stack">
+              {UPCOMING_PROGRAMMES.map((programme) => (
+                <article className="event-card" key={programme.id} lang="en">
+                  <div className="event-location">{programme.locationHeader}</div>
+
+                  {programme.sessions.map((session, idx) => (
+                    <div key={`${programme.id}-session-${idx}`} className="event-session-wrap">
+                      {idx > 0 && <hr className="event-divider" />}
+                      <div className="event-block">
+                        <div className="event-date">{session.date}</div>
+                        <div className="event-activity">{session.activity}</div>
+                        {session.bookTitle && (
+                          <div className="event-book-title">{session.bookTitle}</div>
+                        )}
+                        {session.secondaryTitle && (
+                          <div className="event-secondary-title" lang="ru">
+                            {session.secondaryTitle}
+                          </div>
+                        )}
+                        {session.facilitator && (
+                          <div className="event-facilitator">{session.facilitator}</div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+
+                  {programme.contact && (
+                    <div className="event-contact-box">
+                      <div className="event-contact-heading">{programme.contact.heading}</div>
+                      <div className="event-contact-name">{programme.contact.name}</div>
+                      {programme.contact.email && (
+                        <div>
+                          <a
+                            href={`mailto:${programme.contact.email}`}
+                            className="event-contact-link"
+                          >
+                            {programme.contact.email}
+                          </a>
+                        </div>
+                      )}
+                      {programme.contact.phone && (
+                        <div>
+                          <a
+                            href={programme.contact.phoneHref ?? `tel:${programme.contact.phone.replace(/\s+/g, '')}`}
+                            className="event-contact-link"
+                          >
+                            {programme.contact.phone}
+                          </a>
+                        </div>
+                      )}
+                    </div>
                   )}
-                  {item.details && (
-                    <p className="programme-details">{item.details[currentLang]}</p>
-                  )}
-                </li>
+                </article>
               ))}
-            </ul>
+            </div>
           ) : (
             <p>{dict.programmesBody}</p>
           ))}

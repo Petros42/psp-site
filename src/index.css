@@ -105,6 +105,11 @@ body.sim-active .modal-card {
   max-height: 82%;
 }
 
+body.sim-active .modal-card--programmes {
+  width: min(520px, 92%);
+  max-height: 86%;
+}
+
 .sim-toolbar {
   display: flex;
   position: fixed;
@@ -1178,6 +1183,166 @@ body.sim-toolbar-open:not(.sim-active) .site-shell {
   padding: 5px 12px;
   font-size: 11.5px;
   cursor: pointer;
+}
+
+/* ==========================================================================
+   UPCOMING EVENTS ANNOUNCEMENT CARD
+   ========================================================================== */
+.modal-card--programmes {
+  width: min(520px, 92vw);
+  max-height: 86vh;
+}
+
+.event-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.event-card {
+  background: #FAF6F0;
+  border: 1px solid #E2DBD2;
+  border-radius: 12px;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+  word-spacing: normal;
+  letter-spacing: normal;
+  color: #1A1A1A;
+}
+
+.event-card * {
+  text-align: left;
+}
+
+.event-location {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  word-spacing: normal;
+  color: #8B2E1E;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.event-session-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.event-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  word-spacing: normal;
+  letter-spacing: normal;
+}
+
+.event-date {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1A1A1A;
+  line-height: 1.45;
+  word-spacing: normal;
+  letter-spacing: normal;
+}
+
+.event-activity {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #1A1A1A;
+  line-height: 1.55;
+  word-spacing: normal;
+  letter-spacing: normal;
+}
+
+.event-book-title {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 1.25em;
+  font-weight: 500;
+  color: #1A1A1A;
+  margin-top: 2px;
+  line-height: 1.48;
+  word-spacing: normal;
+  letter-spacing: normal;
+}
+
+.event-secondary-title {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 1.25em;
+  font-weight: 500;
+  color: #4A4A4A;
+  line-height: 1.48;
+  word-spacing: normal;
+  letter-spacing: normal;
+}
+
+.event-facilitator {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #4A4A4A;
+  line-height: 1.55;
+  word-spacing: normal;
+  letter-spacing: normal;
+}
+
+.event-divider {
+  border: none;
+  border-top: 1px solid #E2DBD2;
+  margin: 4px 0;
+  width: 100%;
+}
+
+.event-contact-box {
+  background: #F4EFE8;
+  padding: 14px 18px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  line-height: 1.5;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  word-spacing: normal;
+  letter-spacing: normal;
+}
+
+.event-contact-heading {
+  font-weight: 700;
+  color: #8B2E1E;
+  margin-bottom: 2px;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+.event-contact-name {
+  font-weight: 700;
+  color: #1A1A1A;
+  line-height: 1.5;
+}
+
+.event-contact-link {
+  color: #1A1A1A;
+  text-decoration: underline;
+  text-decoration-color: rgba(26, 26, 26, 0.35);
+  text-underline-offset: 3px;
+  line-height: 1.5;
+  transition: color 0.16s ease, text-decoration-color 0.16s ease;
+}
+
+.event-contact-link:hover {
+  color: #8B2E1E;
+  text-decoration-color: #8B2E1E;
 }
 
 /* ==========================================================================
