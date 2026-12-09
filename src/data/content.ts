@@ -1,6 +1,6 @@
 import type { CategoryId, Language, LocaleContent } from '../types';
 
-export const PSP_EMAIL = 'info@psp-approach.org';
+export const PSP_EMAIL = 'info@processstagepraxis.com';
 
 export const CATEGORY_ORDER: CategoryId[] = ['nature', 'letters', 'foundations', 'resources', 'embodiment', 'patterns', 'possibilities', 'methodology', 'applications', 'training', 'school'];
 

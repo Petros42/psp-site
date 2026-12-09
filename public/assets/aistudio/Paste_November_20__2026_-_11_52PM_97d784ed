@@ -1766,7 +1766,7 @@
         dict.contactHeading,
         `<p>${dict.contactText}</p>
          <div class="contact-email-box">
-           <span id="pspEmailText">info@psp-approach.org</span>
+           <span id="pspEmailText">info@processstagepraxis.com</span>
            <button type="button" class="copy-btn" id="copyEmailBtn">${dict.copyLabel}</button>
          </div>`
       );
@@ -1774,7 +1774,7 @@
       if (copyBtn) {
         copyBtn.addEventListener("click", () => {
           const tempInput = document.createElement("input");
-          tempInput.value = "info@psp-approach.org";
+          tempInput.value = "info@processstagepraxis.com";
           document.body.appendChild(tempInput);
           tempInput.select();
           document.execCommand("copy");
