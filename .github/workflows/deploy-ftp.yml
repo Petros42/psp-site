@@ -1,0 +1,44 @@
+name: Deploy to processstagepraxis.com (FTP)
+
+# Manual only: run from GitHub -> Actions -> this workflow -> "Run workflow".
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "ftp-deploy"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build website
+        run: npm run build
+
+      # Syncs dist/ to the server. Only changed files are uploaded, and files
+      # removed from the build (old hashed assets) are deleted on the server.
+      # Sync state is kept in .ftp-deploy-sync-state.json in the target folder.
+      - name: Upload via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # Path as seen by the FTP user, must end with "/"
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          local-dir: ./dist/
+          protocol: ftp
