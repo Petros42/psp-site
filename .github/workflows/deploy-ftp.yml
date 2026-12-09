@@ -1,13 +1,11 @@
 name: Deploy to processstagepraxis.com (FTP)
 
-# Manual only: run from GitHub -> Actions -> this workflow -> "Run workflow".
+# Runs on every push to main, and can also be started by hand from
+# GitHub -> Actions -> this workflow -> "Run workflow".
 on:
+  push:
+    branches: ["main"]
   workflow_dispatch:
-    inputs:
-      full_upload:
-        description: "Full re-upload (re-send every file, e.g. after changing files on the server by hand)"
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -19,6 +17,11 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -34,26 +37,32 @@ jobs:
       - name: Build website
         run: npm run build
 
-      # Deleting the sync state file makes the next step treat the server as
-      # empty and upload every file. Nothing else on the server is deleted.
-      # The "*" prefix lets curl continue if the file is already gone.
-      - name: Reset sync state (full re-upload)
-        if: ${{ inputs.full_upload }}
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+      # The upload action only sends files whose fingerprint differs from the
+      # record it keeps on the server (.ftp-deploy-sync-state.json). Blanking
+      # every fingerprint in that record forces it to overwrite ALL files,
+      # while it still deletes files that are no longer in the build (old
+      # hashed assets). Files it never uploaded (e.g. .well-known) are untouched.
+      - name: Force overwrite of all files
         run: |
-          curl --silent --show-error --ftp-pasv --list-only -o /dev/null \
-            --user "$FTP_USERNAME:$FTP_PASSWORD" \
-            --quote "*DELE ${FTP_SERVER_DIR}.ftp-deploy-sync-state.json" \
-            "ftp://$FTP_SERVER/"
-          echo "Sync state reset: all files will be uploaded."
+          STATE_URL="ftp://$FTP_SERVER/${FTP_SERVER_DIR}.ftp-deploy-sync-state.json"
+          if curl --silent --ftp-pasv --user "$FTP_USERNAME:$FTP_PASSWORD" \
+               -o state.json "$STATE_URL" && [ -s state.json ]; then
+            node -e '
+              const fs = require("fs");
+              const s = JSON.parse(fs.readFileSync("state.json", "utf8"));
+              for (const item of s.data || []) {
+                if (item.type === "file") item.hash = "force-overwrite";
+              }
+              fs.writeFileSync("state.json", JSON.stringify(s, null, 4));
+              console.log(`Marked ${(s.data || []).filter(i => i.type === "file").length} files for overwrite.`);
+            '
+            curl --silent --show-error --ftp-pasv --user "$FTP_USERNAME:$FTP_PASSWORD" \
+              -T state.json "$STATE_URL"
+          else
+            echo "No sync state on the server yet: every file will be uploaded."
+          fi
+          rm -f state.json
 
-      # Syncs dist/ to the server. Only changed files are uploaded, and files
-      # removed from the build (old hashed assets) are deleted on the server.
-      # Sync state is kept in .ftp-deploy-sync-state.json in the target folder.
       - name: Upload via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
