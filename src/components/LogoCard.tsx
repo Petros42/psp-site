@@ -80,10 +80,11 @@ export function LogoCard() {
         aria-label="PSP — Process Stage Praxis Logo"
       >
         <defs>
-          {/* Soft radial blush-terracotta card surface */}
+          {/* Soft warm peach-blush card surface matching original PSP logo */}
           <radialGradient id="cardWarmGlow" cx="50%" cy="48%" r="58%">
-            <stop offset="0%" stopColor="#F6ECE4" />
-            <stop offset="100%" stopColor="#EDE0D5" />
+            <stop offset="0%" stopColor="#F7E3D7" />
+            <stop offset="55%" stopColor="#F4DFD3" />
+            <stop offset="100%" stopColor="#F1DDD0" />
           </radialGradient>
 
           {/* Dual-layer sculptural 3D shadow for matte-black crescent */}

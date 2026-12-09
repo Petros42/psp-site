@@ -2,6 +2,45 @@ import type { CategoryId, Language, LocaleContent } from '../types';
 
 export const PSP_EMAIL = 'info@processstagepraxis.com';
 
+export interface ContactPerson {
+  id: string;
+  name: Record<Language, string>;
+  role?: Record<Language, string>;
+  email: string;
+  phone: string;
+  phoneHref: string;
+}
+
+export const PSP_CONTACTS: ContactPerson[] = [
+  {
+    id: 'petros-theodorou',
+    name: {
+      en: 'Petros Theodorou',
+      el: 'Πέτρος Θεοδώρου',
+      ru: 'Петрос Теодору',
+    },
+    email: 'petrosthu@gmail.com',
+    phone: '+30 697 721 0469',
+    phoneHref: 'tel:+306977210469',
+  },
+  {
+    id: 'eka-kaznina',
+    name: {
+      en: 'Eka Kaznina',
+      el: 'Eka Kaznina',
+      ru: 'Эка Казнина',
+    },
+    role: {
+      en: 'Coordinator for all PSP events in Russia',
+      el: 'Συντονίστρια όλων των εκδηλώσεων PSP στη Ρωσία',
+      ru: 'Координатор всех мероприятий PSP в России',
+    },
+    email: 'kazninaeka@gmail.com',
+    phone: '+7 921 932-92-15',
+    phoneHref: 'tel:+79219329215',
+  },
+];
+
 export const CATEGORY_ORDER: CategoryId[] = ['nature', 'letters', 'foundations', 'resources', 'embodiment', 'patterns', 'possibilities', 'methodology', 'applications', 'training', 'school'];
 
 export const content: Record<Language, LocaleContent> = {

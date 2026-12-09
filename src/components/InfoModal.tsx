@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { PSP_EMAIL } from '../data/content';
+import { PSP_CONTACTS, PSP_EMAIL } from '../data/content';
 import { UPCOMING_PROGRAMMES } from '../data/programmes';
 import type { Language, LocaleContent, ModalState } from '../types';
 
@@ -11,31 +11,28 @@ interface InfoModalProps {
 }
 
 export function InfoModal({ modal, dict, currentLang, onClose }: InfoModalProps) {
-  const [copied, setCopied] = useState(false);
+  const [copiedValue, setCopiedValue] = useState<string | null>(null);
 
   useEffect(() => {
-    setCopied(false);
+    setCopiedValue(null);
   }, [modal, dict]);
 
-  const handleCopyEmail = () => {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(PSP_EMAIL).catch(() => {
-        const tempInput = document.createElement('input');
-        tempInput.value = PSP_EMAIL;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand('copy');
-        document.body.removeChild(tempInput);
-      });
-    } else {
+  const handleCopyText = (value: string) => {
+    const fallbackCopy = () => {
       const tempInput = document.createElement('input');
-      tempInput.value = PSP_EMAIL;
+      tempInput.value = value;
       document.body.appendChild(tempInput);
       tempInput.select();
       document.execCommand('copy');
       document.body.removeChild(tempInput);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
     }
-    setCopied(true);
+    setCopiedValue(value);
   };
 
   let title = '';
@@ -86,15 +83,45 @@ export function InfoModal({ modal, dict, currentLang, onClose }: InfoModalProps)
           <>
             <p>{dict.contactText}</p>
             <div className="contact-email-box">
-              <span id="pspEmailText">{PSP_EMAIL}</span>
+              <a href={`mailto:${PSP_EMAIL}`} className="contact-detail-link" id="pspEmailText">
+                {PSP_EMAIL}
+              </a>
               <button
                 type="button"
                 className="copy-btn"
                 id="copyEmailBtn"
-                onClick={handleCopyEmail}
+                onClick={() => handleCopyText(PSP_EMAIL)}
               >
-                {copied ? dict.copiedLabel : dict.copyLabel}
+                {copiedValue === PSP_EMAIL ? dict.copiedLabel : dict.copyLabel}
               </button>
+            </div>
+
+            <div className="contact-cards-stack">
+              {PSP_CONTACTS.map((person) => (
+                <div className="contact-person-card" key={person.id}>
+                  <div className="contact-person-name">{person.name[currentLang]}</div>
+                  {person.role && (
+                    <div className="contact-person-role">{person.role[currentLang]}</div>
+                  )}
+                  <div className="contact-detail-row">
+                    <a href={`mailto:${person.email}`} className="contact-detail-link">
+                      {person.email}
+                    </a>
+                    <button
+                      type="button"
+                      className="copy-btn copy-btn--subtle"
+                      onClick={() => handleCopyText(person.email)}
+                    >
+                      {copiedValue === person.email ? dict.copiedLabel : dict.copyLabel}
+                    </button>
+                  </div>
+                  <div className="contact-detail-row">
+                    <a href={person.phoneHref} className="contact-detail-link">
+                      {person.phone}
+                    </a>
+                  </div>
+                </div>
+              ))}
             </div>
           </>
         )}

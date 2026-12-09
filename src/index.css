@@ -291,7 +291,7 @@ body.sim-toolbar-open:not(.sim-active) .site-shell {
   border: 1.25px solid var(--border-card);
   overflow: hidden;
   position: relative;
-  background: radial-gradient(circle at 50% 48%, #F6ECE4 0%, #EDE0D5 100%);
+  background: radial-gradient(circle at 50% 48%, #F7E3D7 0%, #F4DFD3 55%, #F1DDD0 100%);
   box-shadow: 0 2px 10px rgba(13, 12, 11, 0.04);
   cursor: pointer;
   user-select: none;
@@ -1183,6 +1183,76 @@ body.sim-toolbar-open:not(.sim-active) .site-shell {
   padding: 5px 12px;
   font-size: 11.5px;
   cursor: pointer;
+  flex-shrink: 0;
+}
+
+.copy-btn--subtle {
+  background: transparent;
+  color: var(--text-main);
+  border: 1px solid rgba(13, 12, 11, 0.24);
+  padding: 3px 10px;
+  font-size: 11px;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.copy-btn--subtle:hover {
+  background: rgba(13, 12, 11, 0.08);
+  border-color: rgba(13, 12, 11, 0.42);
+}
+
+.contact-cards-stack {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-person-card {
+  background: #FAF6F0;
+  border: 1px solid #E2DBD2;
+  border-radius: 10px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.contact-person-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: #1A1A1A;
+}
+
+.contact-person-role {
+  font-size: 12.5px;
+  color: #8B2E1E;
+  font-weight: 500;
+  line-height: 1.45;
+  margin-bottom: 2px;
+}
+
+.contact-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+.contact-detail-link {
+  color: var(--text-main);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(13, 12, 11, 0.28);
+  transition: opacity 0.18s ease, border-color 0.18s ease;
+  word-break: break-word;
+}
+
+.contact-detail-link:hover {
+  opacity: 0.72;
+  border-bottom-color: var(--text-main);
 }
 
 /* ==========================================================================
