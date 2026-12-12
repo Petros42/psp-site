@@ -47,6 +47,7 @@ export const content: Record<Language, LocaleContent> = {
   en: {
     menuLabel: "menu",
     backFront: "← Front Page",
+    backMenu: "← Menu",
     sectionLabel: "Section",
     prevCategory: "Previous",
     nextCategory: "Next",
@@ -524,7 +525,8 @@ export const content: Record<Language, LocaleContent> = {
     gallery: {
       tag: "Gallery",
       title: "PSP — Selected Moments",
-      intro: "Snapshots from workshops, training programmes, lectures, artistic activities, and other professional contexts in which PSP principles and tools have been applied."
+      intro: "Snapshots from workshops, training programmes, lectures, artistic activities, and other professional contexts in which PSP principles and tools have been applied.",
+      comingSoon: "Gallery material coming soon."
     },
     nav: [
       { title: "Front Page", action: "front" },
@@ -545,6 +547,7 @@ export const content: Record<Language, LocaleContent> = {
   el: {
     menuLabel: "μενού",
     backFront: "← Αρχική Σελίδα",
+    backMenu: "← Μενού",
     sectionLabel: "Ενότητα",
     prevCategory: "Προηγούμενο",
     nextCategory: "Επόμενο",
@@ -1021,7 +1024,8 @@ export const content: Record<Language, LocaleContent> = {
     gallery: {
       tag: "Φωτογραφίες",
       title: "PSP — Επιλογές στιγμών",
-      intro: "Στιγμιότυπα από εργαστήρια, εκπαιδευτικά προγράμματα, παρουσιάσεις, καλλιτεχνικές δράσεις και άλλα επαγγελματικά πλαίσια στα οποία εφαρμόστηκαν περισσότερο ή λιγότερο ιδέες και εργαλεία της PSP."
+      intro: "Στιγμιότυπα από εργαστήρια, εκπαιδευτικά προγράμματα, παρουσιάσεις, καλλιτεχνικές δράσεις και άλλα επαγγελματικά πλαίσια στα οποία εφαρμόστηκαν περισσότερο ή λιγότερο ιδέες και εργαλεία της PSP.",
+      comingSoon: "Το υλικό αυτής της σελίδας θα ανέβει σύντομα."
     },
     nav: [
       { title: "Αρχική Σελίδα", action: "front" },
@@ -1042,6 +1046,7 @@ export const content: Record<Language, LocaleContent> = {
   ru: {
     menuLabel: "меню",
     backFront: "← Главная страница",
+    backMenu: "← Меню",
     sectionLabel: "Раздел",
     prevCategory: "Предыдущий",
     nextCategory: "Следующий",
@@ -1518,7 +1523,8 @@ export const content: Record<Language, LocaleContent> = {
     gallery: {
       tag: "Фотографии",
       title: "PSP — Избранные моменты",
-      intro: "Фотографические зарисовки с мастер-классов, обучающих программ, лекций, художественных мероприятий и других профессиональных ситуаций, в которых применялись принципы и инструменты PSP."
+      intro: "Фотографические зарисовки с мастер-классов, обучающих программ, лекций, художественных мероприятий и других профессиональных ситуаций, в которых применялись принципы и инструменты PSP.",
+      comingSoon: "Материалы галереи скоро появятся."
     },
     nav: [
       { title: "Главная страница", action: "front" },

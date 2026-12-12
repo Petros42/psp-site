@@ -41,6 +41,7 @@ export interface GalleryContent {
   tag: string;
   title: string;
   intro: string;
+  comingSoon: string;
 }
 
 export interface GalleryPhoto {
@@ -59,6 +60,7 @@ export interface NavItem {
 export interface LocaleContent {
   menuLabel: string;
   backFront: string;
+  backMenu: string;
   sectionLabel: string;
   prevCategory: string;
   nextCategory: string;

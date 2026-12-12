@@ -7,9 +7,11 @@ interface MomentsGalleryProps {
   isPreviewMode: boolean;
   gallery: GalleryContent;
   backFrontLabel: string;
+  backMenuLabel: string;
   prevLabel: string;
   lastCategory: { id: CategoryId; title: string };
   onBackFront: () => void;
+  onOpenMenu: () => void;
   onSelectCategory: (categoryId: CategoryId) => void;
   onOpenLightbox: (index: number) => void;
 }
@@ -19,9 +21,11 @@ export function MomentsGallery({
   isPreviewMode,
   gallery,
   backFrontLabel,
+  backMenuLabel,
   prevLabel,
   lastCategory,
   onBackFront,
+  onOpenMenu,
   onSelectCategory,
   onOpenLightbox,
 }: MomentsGalleryProps) {
@@ -35,13 +39,23 @@ export function MomentsGallery({
       aria-live="polite"
     >
       <div className="reader-topbar">
-        <button
-          type="button"
-          className="back-front-btn"
-          onClick={onBackFront}
-        >
-          {backFrontLabel}
-        </button>
+        <div className="reader-top-actions">
+          <button
+            type="button"
+            className="back-front-btn"
+            onClick={onBackFront}
+          >
+            {backFrontLabel}
+          </button>
+
+          <button
+            type="button"
+            className="back-front-btn"
+            onClick={onOpenMenu}
+          >
+            {backMenuLabel}
+          </button>
+        </div>
 
         <span className="reader-progress">{gallery.tag}</span>
       </div>
@@ -51,6 +65,12 @@ export function MomentsGallery({
       </h1>
 
       <p className="reader-category-lead">{gallery.intro}</p>
+
+      {!hasPhotos && (
+        <div className="moments-coming-soon">
+          <p>{gallery.comingSoon}</p>
+        </div>
+      )}
 
       {(hasPhotos || isPreviewMode) && (
         <div className="moments-grid">
@@ -95,6 +115,16 @@ export function MomentsGallery({
         </button>
         <div />
       </nav>
+
+      <div className="reader-bottom-menu-row">
+        <button
+          type="button"
+          className="back-front-btn"
+          onClick={onOpenMenu}
+        >
+          {backMenuLabel}
+        </button>
+      </div>
     </section>
   );
 }

@@ -14,6 +14,7 @@ interface GalleryLink {
 interface CategoryReaderProps {
   category: CategoryContent | null;
   backFrontLabel: string;
+  backMenuLabel: string;
   sectionLabel: string;
   currentIndex: number;
   totalCategories: number;
@@ -23,12 +24,14 @@ interface CategoryReaderProps {
   nextCategory: AdjacentCategory | null;
   galleryLink?: GalleryLink | null;
   onBackFront: () => void;
+  onOpenMenu: () => void;
   onSelectCategory: (categoryId: CategoryId) => void;
 }
 
 export function CategoryReader({
   category,
   backFrontLabel,
+  backMenuLabel,
   sectionLabel,
   currentIndex,
   totalCategories,
@@ -38,6 +41,7 @@ export function CategoryReader({
   nextCategory,
   galleryLink,
   onBackFront,
+  onOpenMenu,
   onSelectCategory,
 }: CategoryReaderProps) {
   return (
@@ -47,14 +51,24 @@ export function CategoryReader({
       aria-live="polite"
     >
       <div className="reader-topbar">
-        <button
-          type="button"
-          className="back-front-btn"
-          id="backFrontBtn"
-          onClick={onBackFront}
-        >
-          {backFrontLabel}
-        </button>
+        <div className="reader-top-actions">
+          <button
+            type="button"
+            className="back-front-btn"
+            id="backFrontBtn"
+            onClick={onBackFront}
+          >
+            {backFrontLabel}
+          </button>
+
+          <button
+            type="button"
+            className="back-front-btn"
+            onClick={onOpenMenu}
+          >
+            {backMenuLabel}
+          </button>
+        </div>
 
         <div className="reader-nav-group">
           <button
@@ -203,6 +217,18 @@ export function CategoryReader({
             <div />
           )}
         </nav>
+      )}
+
+      {category && (
+        <div className="reader-bottom-menu-row">
+          <button
+            type="button"
+            className="back-front-btn"
+            onClick={onOpenMenu}
+          >
+            {backMenuLabel}
+          </button>
+        </div>
       )}
     </section>
   );

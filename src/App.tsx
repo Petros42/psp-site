@@ -516,6 +516,7 @@ export default function App() {
           <CategoryReader
             category={activeCategory}
             backFrontLabel={dict.backFront}
+            backMenuLabel={dict.backMenu}
             sectionLabel={dict.sectionLabel}
             currentIndex={currentCategoryIndex + 1}
             totalCategories={CATEGORY_ORDER.length}
@@ -533,6 +534,7 @@ export default function App() {
                 : null
             }
             onBackFront={showFrontPage}
+            onOpenMenu={openDrawer}
             onSelectCategory={openCategory}
           />
 
@@ -541,9 +543,11 @@ export default function App() {
             isPreviewMode={drawerControlsVisible}
             gallery={dict.gallery}
             backFrontLabel={dict.backFront}
+            backMenuLabel={dict.backMenu}
             prevLabel={dict.prevCategory}
             lastCategory={lastCategory}
             onBackFront={showFrontPage}
+            onOpenMenu={openDrawer}
             onSelectCategory={openCategory}
             onOpenLightbox={setLightboxIndex}
           />
